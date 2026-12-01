@@ -22,7 +22,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         // limit=10 stays within Spotify Development Mode caps while providing enough items for top 6
         const data = await spotifyFetch<ArtistAlbumsResponse>(
             `/artists/${encodeURIComponent(id)}/albums?include_groups=album,single&limit=10`,
-            { next: { revalidate: 3600 } }
+            { cache: 'no-store' }
         );
 
         const items = Array.isArray(data?.items)
@@ -32,7 +32,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
             .sort((a, b) => toTimestamp(b.release_date) - toTimestamp(a.release_date))
             .slice(0, 6);
 
-        return NextResponse.json({ items: sortedAlbums });
+        return NextResponse.json({ items: sortedAlbums }, {
+            headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=3600' },
+        });
     } catch (error) {
         console.error('Spotify Artist Albums API Error:', error);
         const { message, status } = getErrorResponse(error);
