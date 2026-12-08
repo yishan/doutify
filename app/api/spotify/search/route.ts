@@ -35,14 +35,16 @@ export async function GET(request: Request) {
         });
 
         const data = await spotifyFetch<SearchResponse>(`/search?${params.toString()}`, {
-            next: { revalidate: 300 },
+            cache: 'no-store',
         });
 
         if (data?.albums?.items && Array.isArray(data.albums.items)) {
             data.albums.items = data.albums.items.filter(Boolean);
         }
 
-        return NextResponse.json(data);
+        return NextResponse.json(data, {
+            headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=300' },
+        });
     } catch (error) {
         console.error('Spotify Search API Error:', error);
         const { message, status } = getErrorResponse(error);
