@@ -19,6 +19,10 @@
 
 # production
 /build
+apps/*/dist/
+apps/*/node_modules/
+apps/extension/*.zip
+apps/extension/*.crx
 
 # misc
 .DS_Store

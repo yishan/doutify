@@ -1,8 +1,9 @@
-import path from "path";
-import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs/config";
+import path from 'path';
+import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const nextConfig: NextConfig = {
+  transpilePackages: ['@doutify/core', '@doutify/design-tokens'],
   outputFileTracingRoot: path.join(__dirname),
   turbopack: {
     root: path.join(__dirname),

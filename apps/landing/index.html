@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doutify — Spotify 元数据，直达豆瓣</title>
+  <meta name="description" content="连接 Spotify 与豆瓣音乐的极简 Web 探索工具与 Chrome 扩展。搜索专辑、粘贴链接直达、自动填充元数据。">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="Doutify — Spotify 元数据，直达豆瓣">
+  <meta property="og:description" content="连接 Spotify 与豆瓣音乐的极简 Web 探索工具与 Chrome 扩展。搜索专辑、粘贴链接直达、自动填充元数据。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Doutify — Spotify 元数据，直达豆瓣">
+  <meta name="twitter:description" content="连接 Spotify 与豆瓣音乐的极简 Web 探索工具与 Chrome 扩展。">
+  <meta name="twitter:image" content="./og-image.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%231db954' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231db954'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script>
+    try {
+      if (sessionStorage.getItem('doutify_intro_seen')) {
+        document.documentElement.classList.add('intro-done');
+      } else {
+        sessionStorage.setItem('doutify_intro_seen', '1');
+      }
+    } catch (e) {}
+  </script>
+</head>
+
+<body>
+  <a href="#main" class="skip-link" data-i18n="skip">跳转到主要内容</a>
+
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#" class="nav-logo" aria-label="Doutify home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="#1db954" stroke-width="2.5" fill="none" />
+        <circle cx="16" cy="16" r="5" fill="#1db954" />
+      </svg>
+      <span>Doutify</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#features" data-i18n="nav.features">功能特性</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.how">使用方法</a></li>
+        <li><a href="#privacy" data-i18n="nav.privacy">隐私保护</a></li>
+        <li><a href="https://doutify.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="nav.web">在线探索</a></li>
+      </ul>
+      <div class="lang-switch" role="radiogroup" aria-label="Language">
+        <button type="button" role="radio" aria-checked="true" data-lang="zh" class="active">中文</button>
+        <button type="button" role="radio" aria-checked="false" data-lang="en">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span data-i18n="hero.badge">Web 在线探索 · Chrome 扩展 v0.3</span>
+        </div>
+        <h1 id="hero-heading" data-i18n="hero.title" data-i18n-html="true">Spotify 元数据，<br><em>直达豆瓣</em></h1>
+        <p class="hero-sub" data-i18n="hero.sub">粘贴 Spotify 专辑链接或搜索任意唱片：在 Web 端静心探索与归档，在豆瓣页面一键自动填入完整元数据。</p>
+        <div class="hero-actions">
+          <a href="https://chromewebstore.google.com/detail/doutify/edgajieklikhfbpcgmknbmhaoeobkcka" class="btn-primary" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="12" r="4" />
+              <line x1="21.17" y1="8" x2="12" y2="8" />
+              <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+              <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+            </svg>
+            <span data-i18n="hero.cta">添加至 Chrome</span>
+          </a>
+          <a href="https://doutify.vercel.app" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="hero.webCta">打开 Web 端</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-demo" role="img" aria-label="Doutify sidebar autofilling album metadata into the Douban Music submission form">
+        <div class="demo-window">
+          <div class="demo-titlebar">
+            <div class="demo-dot"></div>
+            <div class="demo-dot"></div>
+            <div class="demo-dot"></div>
+          </div>
+          <div class="demo-body">
+            <div class="demo-douban">
+              <div class="demo-douban-header" data-i18n="demo.header">豆瓣 — 添加新专辑</div>
+              <div class="demo-form-row">
+                <span class="demo-label" data-i18n="demo.title">标题</span>
+                <div class="demo-input filled">Random Access Memories</div>
+              </div>
+              <div class="demo-form-row">
+                <span class="demo-label" data-i18n="demo.artist">艺术家</span>
+                <div class="demo-input filled">Daft Punk</div>
+              </div>
+              <div class="demo-form-row">
+                <span class="demo-label" data-i18n="demo.release">发行日期</span>
+                <div class="demo-input filled">2013-05-17</div>
+              </div>
+              <div class="demo-form-row">
+                <span class="demo-label" data-i18n="demo.label">厂牌</span>
+                <div class="demo-input filled">Columbia</div>
+              </div>
+              <div class="demo-form-row">
+                <span class="demo-label" data-i18n="demo.type">类型</span>
+                <div class="demo-input filled">专辑</div>
+              </div>
+              <div class="demo-form-row">
+                <span class="demo-label" data-i18n="demo.tracks">曲目</span>
+                <div class="demo-input filled" style="font-size:0.72rem">1. Give Life Back to Music / 2. The Game of Love / 3. Giorgio by Moroder …</div>
+              </div>
+            </div>
+            <div class="demo-sidebar">
+              <div class="demo-sidebar-logo">Doutify</div>
+              <div class="demo-album-card">
+                <div class="demo-album-art">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                </div>
+                <div class="demo-album-info">
+                  <span class="demo-album-title">Random Access Memories</span>
+                  <span class="demo-album-artist">Daft Punk</span>
+                </div>
+              </div>
+              <div class="demo-album-card">
+                <div class="demo-album-art" style="background:linear-gradient(135deg,#2d1b4e,#1a1a2e)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                </div>
+                <div class="demo-album-info">
+                  <span class="demo-album-title">Discovery</span>
+                  <span class="demo-album-artist">Daft Punk</span>
+                </div>
+              </div>
+              <div class="demo-autofill-btn" data-i18n="demo.autofill">自动填充到豆瓣</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features" aria-labelledby="features-heading">
+      <div class="features-header">
+        <p class="section-label" data-i18n="features.label">功能特性</p>
+        <h2 id="features-heading" class="section-title" data-i18n="features.title" data-i18n-html="true">
+          你需要的都在这，<br>多余的一概没有</h2>
+        <p class="section-desc" data-i18n="features.desc">统一 Obsidian 极简设计语言，覆盖 Web 在线探索与豆瓣贡献全流程。</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="features.search.title">搜索与链接直达</h3>
+          <p class="feature-desc" data-i18n="features.search.desc">支持关键词实时筛选、分页浏览，或直接粘贴 Spotify 专辑链接 / URI 瞬间定位唱片详情。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="features.autofill.title">智能一键填充</h3>
+          <p class="feature-desc" data-i18n="features.autofill.desc">自动填充标题、多艺术家、厂牌、发行日期、多碟曲目与 UPC/EAN，并实时反馈缺失字段。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="features.metadata.title">Web 归档工作台</h3>
+          <p class="feature-desc" data-i18n="features.metadata.desc">在线版提供每日新碟、精选歌单、单曲试听、Saved Crate 收藏夹与一键复制归档文本。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="14" x="2" y="5" rx="2" />
+              <path d="m2 10 20 0" />
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="features.cover.title">高清封面下载</h3>
+          <p class="feature-desc" data-i18n="features.cover.desc">直接下载 Spotify 原图封面，省去右键另存和格式转换，直接上传豆瓣。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="features.sidebar.title">非侵入侧边栏</h3>
+          <p class="feature-desc" data-i18n="features.sidebar.desc">与豆瓣提交表单并排停靠，无需切换标签页，专注录入每一张唱片。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="features.cache.title">安全缓存与状态保持</h3>
+          <p class="feature-desc" data-i18n="features.cache.desc">基于并发锁的本地缓存与容量淘汰，刷新或重开侧边栏仍保留搜索上下文。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works" aria-labelledby="how-heading">
+      <div class="how-header">
+        <p class="section-label" data-i18n="how.label">使用方法</p>
+        <h2 id="how-heading" class="section-title" data-i18n="how.title">三步完成，零摩擦。</h2>
+        <p class="section-desc" data-i18n="how.desc">从搜索到提交，只需几秒。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3 class="step-title" data-i18n="how.step1.title">搜索或粘贴链接</h3>
+          <p class="step-desc" data-i18n="how.step1.desc">在豆瓣音乐添加新条目页面（new_subject）打开 Doutify 侧边栏，输入关键词或直接粘贴 Spotify 链接。</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3 class="step-title" data-i18n="how.step2.title">核对详情</h3>
+          <p class="step-desc" data-i18n="how.step2.desc">浏览分页结果并进入详情页，快速确认多碟曲目、厂牌、发行日期与条码。</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3 class="step-title" data-i18n="how.step3.title">一键填充</h3>
+          <p class="step-desc" data-i18n="how.step3.desc">点击自动填充，所有元数据自动写入豆瓣表单并校验结果，确认后提交即可。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy" aria-labelledby="privacy-heading">
+      <div class="privacy-box">
+        <div class="privacy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <div class="privacy-content">
+          <h3 id="privacy-heading" data-i18n="privacy.title">你的数据，只属于你</h3>
+          <p data-i18n="privacy.desc">Doutify 坚持隐私优先。扩展完全在浏览器本地运行，不收集个人数据，不追踪用户行为，仅在你主动触发时请求 Spotify 公开专辑元数据。</p>
+          <ul class="privacy-points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span data-i18n="privacy.p1">纯客户端运行</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span data-i18n="privacy.p2">无追踪</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span data-i18n="privacy.p3">不收集数据</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span data-i18n="privacy.p4">最小权限</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span data-i18n="privacy.p5">开源透明</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <h2 id="cta-heading" class="section-title" data-i18n="cta.title" data-i18n-html="true">准备好简化你的<br><em
+          style="color:var(--green)">豆瓣</em>工作流了吗？</h2>
+      <p class="section-desc" data-i18n="cta.desc">免费、开源、隐私优先。在浏览器中探索专辑，或安装扩展一键贡献豆瓣音乐。</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="https://chromewebstore.google.com/detail/doutify/edgajieklikhfbpcgmknbmhaoeobkcka" class="btn-primary"
+          target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="4" />
+            <line x1="21.17" y1="8" x2="12" y2="8" />
+            <line x1="3.95" y1="6.06" x2="8.54" y2="14" />
+            <line x1="10.88" y1="21.94" x2="15.46" y2="14" />
+          </svg>
+          <span data-i18n="cta.btn">添加至 Chrome — 完全免费</span>
+        </a>
+        <a href="https://doutify.vercel.app" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="cta.webBtn">进入 Doutify Web</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <p class="footer-left" data-i18n="footer.copy">© 2026 Doutify. 由 Yishan 开发。</p>
+    <ul class="footer-links">
+      <li><a href="https://doutify.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="footer.web">Web 端</a></li>
+      <li><a href="#privacy" data-i18n="footer.privacy">隐私</a></li>
+    </ul>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

@@ -60,42 +60,53 @@ SPOTIFY_CLIENT_SECRET=your_client_secret
 ### Run locally
 
 ```bash
-npm run dev      # start the dev server at http://localhost:3000
-npm run build    # production build
-npm run start    # serve the production build
-npm run lint     # run ESLint
+npm run dev           # start the Next.js web app at http://localhost:3000
+npm run build         # build the Next.js web app
+npm run lint          # lint the web app
+npm test              # run unit tests for @doutify/core and extension cache
+
+# Monorepo workspace commands
+npm run ext:dev       # run Chrome extension dev server
+npm run ext:build     # build Chrome extension (apps/extension/dist)
+npm run ext:lint      # lint Chrome extension (ESLint v9)
+npm run ext:zip       # package Chrome extension zip
+npm run landing:dev   # preview landing page at http://localhost:4173
+npm run landing:build # build static landing page (apps/landing/dist)
+npm run lint:all      # lint web + extension
+npm run build:all     # build web + extension + landing
 ```
 
-## 🗂 Project Structure
+## 🗂 Monorepo Structure
 
 ```
-album-info/
-├── app/                        # Next.js App Router (pages + API routes)
+doutify/                        # Unified Doutify Monorepo (npm workspaces)
+├── DESIGN.md                   # Obsidian Design System specification
+├── packages/
+│   ├── design-tokens/          # @doutify/design-tokens (shared CSS variables, motion, a11y)
+│   └── core/                   # @doutify/core (Spotify URL/URI parser, UPC/EAN, tracklist formatters, retry fetch + unit tests)
+├── apps/
+│   ├── extension/              # @doutify/extension (Chrome Extension v0.4 for Douban Music)
+│   └── landing/                # @doutify/landing (Bilingual Obsidian product landing page)
+├── app/                        # Main Next.js 16 Web App (App Router + API routes)
 │   ├── page.tsx                # Home: live search, link detector, Saved Crate, Recently Viewed, New Releases
 │   ├── not-found.tsx           # Editorial 404 page
 │   ├── album/[id]/
-│   │   ├── page.tsx            # Album detail, track preview, Douban copy & shortcuts
+│   │   ├── page.tsx            # Server Component with generateMetadata + SSR album fetch
+│   │   ├── AlbumDetailClient.tsx # Interactive archival tools, track preview & Douban shortcuts
 │   │   └── loading.tsx         # Album detail loading skeleton
 │   ├── new/
 │   │   ├── page.tsx            # Daily New Releases page with type filters
 │   │   └── loading.tsx         # New releases loading skeleton
 │   ├── discover/
-│   │   ├── page.tsx            # Curated playlist page (server component)
+│   │   ├── page.tsx            # Curated playlist page (ISR, 24h revalidate)
 │   │   ├── DiscoverClient.tsx  # Filterable playlist table UI
 │   │   ├── loading.tsx         # Playlist loading skeleton
-│   │   └── playlist_cache.json # Local fallback cache of playlist data
+│   │   └── playlist_cache.json # Slimmed (~39KB) local fallback cache of playlist data
 │   ├── privacy/page.tsx        # Privacy policy page (renders PRIVACY_POLICY.md)
-│   ├── components/             # Header, Footer, FadeImage, NewReleases
+│   ├── components/             # AlbumCard, Header, Footer, FadeImage, NewReleases
 │   └── api/spotify/            # Server-side proxy to the Spotify Web API
-│       ├── search/route.ts
-│       ├── album/[id]/route.ts
-│       ├── artist/[id]/albums/route.ts
-│       ├── playlist/[id]/route.ts
-│       └── new-releases/route.ts
-├── components/
-│   └── AlbumCard.tsx           # Reusable album card component
 ├── lib/
-│   ├── spotify.ts              # Spotify Client Credentials cache & schema normalizers
+│   ├── spotify.ts              # Spotify Client Credentials cache, fetchAlbumWithTracks & retry wrapper
 │   ├── recentAlbums.ts         # LocalStorage Recently Viewed shelf helpers
 │   └── savedAlbums.ts          # LocalStorage Saved Crate helpers
 └── PRIVACY_POLICY.md           # Source of the privacy policy page

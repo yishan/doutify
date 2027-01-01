@@ -60,42 +60,53 @@ SPOTIFY_CLIENT_SECRET=你的_client_secret
 ### 本地运行
 
 ```bash
-npm run dev      # 启动开发服务器，访问 http://localhost:3000
-npm run build    # 生产构建
-npm run start    # 运行生产构建
-npm run lint     # 运行 ESLint
+npm run dev           # 启动 Next.js Web 端开发服务器 (http://localhost:3000)
+npm run build         # 构建 Next.js Web 端
+npm run lint          # 运行 Web 端 ESLint
+npm test              # 运行 @doutify/core 与扩展缓存单元测试
+
+# Monorepo 工作区命令
+npm run ext:dev       # 启动 Chrome 扩展开发服务器
+npm run ext:build     # 构建 Chrome 扩展 (apps/extension/dist)
+npm run ext:lint      # 检查 Chrome 扩展 ESLint (v9)
+npm run ext:zip       # 打包 Chrome 扩展发布 zip
+npm run landing:dev   # 预览官网落地页 (http://localhost:4173)
+npm run landing:build # 构建静态官网落地页 (apps/landing/dist)
+npm run lint:all      # 统一检查 Web 端与扩展端代码规范
+npm run build:all     # 统一构建 Web 端、扩展端与落地页
 ```
 
-## 🗂 项目结构
+## 🗂 Monorepo 目录结构
 
 ```
-album-info/
-├── app/                        # Next.js App Router（页面 + API 路由）
+doutify/                        # 统一的 Doutify Monorepo（npm workspaces）
+├── DESIGN.md                   # Obsidian Design System 设计规范
+├── packages/
+│   ├── design-tokens/          # @doutify/design-tokens（三端共享 CSS 变量、动效与无障碍基线）
+│   └── core/                   # @doutify/core（Spotify 链接解析、UPC/EAN、曲目格式化、超时重试请求与单测）
+├── apps/
+│   ├── extension/              # @doutify/extension（豆瓣音乐 Chrome 扩展 v0.4）
+│   └── landing/                # @doutify/landing（中英双语 Obsidian 官网落地页）
+├── app/                        # Next.js 16 Web 端（App Router + API 路由）
 │   ├── page.tsx                # 首页：实时搜索、链接识别、收藏夹、最近浏览与新碟速递
 │   ├── not-found.tsx           # 自定义 404 页面
 │   ├── album/[id]/
-│   │   ├── page.tsx            # 专辑详情、单曲试听、豆瓣结构化复制与快捷跳转
+│   │   ├── page.tsx            # 服务端组件（SSR 取数 + generateMetadata 动态标题/OG 封面）
+│   │   ├── AlbumDetailClient.tsx # 客户端交互（归档复制、单曲试听、收藏与豆瓣快捷入口）
 │   │   └── loading.tsx         # 详情页加载骨架屏
 │   ├── new/
 │   │   ├── page.tsx            # 每日新碟页面（支持类型筛选）
 │   │   └── loading.tsx         # 新碟页加载骨架屏
 │   ├── discover/
-│   │   ├── page.tsx            # 精选歌单页（服务端组件）
+│   │   ├── page.tsx            # 精选歌单页（ISR，24 小时定时刷新）
 │   │   ├── DiscoverClient.tsx  # 支持即时筛选的歌单表格 UI
 │   │   ├── loading.tsx         # 歌单页加载骨架屏
-│   │   └── playlist_cache.json # 歌单数据本地兜底缓存
+│   │   └── playlist_cache.json # 精简后的本地兜底缓存（~39KB）
 │   ├── privacy/page.tsx        # 隐私政策页（渲染 PRIVACY_POLICY.md）
-│   ├── components/             # Header、Footer、FadeImage、NewReleases
+│   ├── components/             # AlbumCard、Header、Footer、FadeImage、NewReleases
 │   └── api/spotify/            # Spotify Web API 服务端代理
-│       ├── search/route.ts
-│       ├── album/[id]/route.ts
-│       ├── artist/[id]/albums/route.ts
-│       ├── playlist/[id]/route.ts
-│       └── new-releases/route.ts
-├── components/
-│   └── AlbumCard.tsx           # 可复用的专辑卡片组件
 ├── lib/
-│   ├── spotify.ts              # Spotify 认证缓存与响应结构兼容处理
+│   ├── spotify.ts              # Spotify 认证缓存、fetchAlbumWithTracks 与重试封装
 │   ├── recentAlbums.ts         # 最近浏览专辑本地存储工具
 │   └── savedAlbums.ts          # 收藏夹本地存储工具
 └── PRIVACY_POLICY.md           # 隐私政策页的内容来源

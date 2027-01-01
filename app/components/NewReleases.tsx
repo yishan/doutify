@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { SpotifyAlbumSummary } from '@/lib/spotify';
-import AlbumCard from '@/components/AlbumCard';
+import AlbumCard from './AlbumCard';
 
 export default function NewReleases() {
     const [albums, setAlbums] = useState<SpotifyAlbumSummary[]>([]);

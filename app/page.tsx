@@ -2,25 +2,17 @@
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { extractSpotifyAlbumId } from '@doutify/core';
 import type { SpotifyAlbumSummary } from '@/lib/spotify';
 import { getRecentAlbums, clearRecentAlbums } from '@/lib/recentAlbums';
 import { getSavedAlbums, clearSavedAlbums } from '@/lib/savedAlbums';
 import Header from './components/Header';
 import NewReleases from './components/NewReleases';
 import Footer from './components/Footer';
-import AlbumCard from '@/components/AlbumCard';
+import AlbumCard from './components/AlbumCard';
 
 const RECENT_STORAGE_KEY = 'doutify_recent_searches';
 const SEED_QUERIES = ['Radiohead', 'Nujabes', 'Frank Ocean', 'Ryuichi Sakamoto'];
-
-function extractSpotifyAlbumId(input: string): string | null {
-  const trimmed = input.trim();
-  const urlMatch = trimmed.match(/open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?album\/([a-zA-Z0-9]{22})/);
-  if (urlMatch?.[1]) return urlMatch[1];
-  const uriMatch = trimmed.match(/^spotify:album:([a-zA-Z0-9]{22})$/);
-  if (uriMatch?.[1]) return uriMatch[1];
-  return null;
-}
 
 function SearchContent() {
   const searchParams = useSearchParams();

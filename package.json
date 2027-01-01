@@ -1,14 +1,29 @@
 {
-  "name": "album-info",
-  "version": "0.1.0",
+  "name": "doutify",
+  "version": "0.3.0",
   "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test packages/core/tests/*.test.ts apps/extension/tests/*.test.ts",
+    "ext:dev": "npm --workspace=@doutify/extension run dev",
+    "ext:build": "npm --workspace=@doutify/extension run build",
+    "ext:lint": "npm --workspace=@doutify/extension run lint",
+    "ext:zip": "npm --workspace=@doutify/extension run zip",
+    "landing:dev": "npm --workspace=@doutify/landing run dev",
+    "landing:build": "npm --workspace=@doutify/landing run build",
+    "lint:all": "npm run lint && npm run ext:lint",
+    "build:all": "npm run build && npm run ext:build && npm run landing:build"
   },
   "dependencies": {
+    "@doutify/core": "*",
+    "@doutify/design-tokens": "*",
     "@sentry/nextjs": "^11.16.0",
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/speed-insights": "^1.3.1",

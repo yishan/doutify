@@ -1,0 +1,18 @@
+{
+  "name": "@doutify/landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@doutify/design-tokens": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "vite": "^6.0.1"
+  }
+}
