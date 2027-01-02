@@ -21,7 +21,6 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         background: resolve(__dirname, 'background.js'),
         content: resolve(__dirname, 'src/content.ts'),
-        injector: resolve(__dirname, 'src/injector.ts'),
       },
       output: {
         entryFileNames: '[name].js',

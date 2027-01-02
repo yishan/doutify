@@ -1,3 +1,6 @@
+// Bundle both listeners together so minified names cannot collide in Chrome's shared content-script scope.
+import './injector';
+
 interface FormDataPayload {
     title: string;
     uid: string;

@@ -1,27 +1,19 @@
 # Privacy Policy for Doutify
 
-**Last Updated:** December 09, 2025
+**Last Updated:** January 2, 2027
 
 ## Introduction
 Doutify ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how our Chrome extension handles your information.
 
-## Data Collection and Use
-**We do not collect, store, share, or transmit any personal data.**
+## Permissions and local storage
 
-Doutify operates strictly as a client-side tool. All processing happens locally on your device or directly between your browser and the Douban Music website (`https://music.douban.com/`). We do not have any servers that receive your data, nor do we use any third-party analytics or tracking services.
+Doutify uses the `storage` permission to remember whether the sidebar is open, restore your last search and results, and cache album details in your browser. It does not sync these records across devices.
 
-## Permissions Usage
-We request the minimum set of permissions necessary for Doutify to function:
+Doutify runs content scripts on the Douban Music “New Subject” page (`https://music.douban.com/new_subject`, including query parameters). The scripts display the sidebar and fill album fields when you select Autofill. You review and submit the form yourself.
 
-- **`storage`**: Used to save your local preferences (such as your client ID/secret configuration) directly in your browser. This data is never sent to us.
-- **`activeTab` / Host Permissions (`https://music.douban.com/*`)**: Used solely to interact with the Douban Music "New Subject" page to autofill album information. This interaction is local to your browser session.
+## Network requests
 
-## Third-Party Services
-This extension interacts with:
-- **Douban**: When you use the extension to query or fill information, it communicates directly with Douban's servers as if you were browsing the site normally.
-- **Spotify (Optional)**: If you use features that fetch metadata from Spotify, the extension communicates directly with Spotify's API using the credentials you provide.
-
-We do not act as a middleman in these communications.
+Doutify requests an access token from a token service hosted on Cloudflare Workers. It sends search terms and album requests directly to Spotify’s API and loads artwork from the image URLs Spotify provides. The extension does not require you to enter Spotify credentials.
 
 ## Changes to This Policy
 We may update this Privacy Policy from time to time. If we make material changes, we will notify users through the extension's update notes or Chrome Web Store listing.

@@ -1,7 +1,7 @@
 {
   "name": "@doutify/extension",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "browserslist": [
     "last 2 Chrome versions"
